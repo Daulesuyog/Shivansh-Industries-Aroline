@@ -1,0 +1,126 @@
+:root {
+  --navy: #0b2a4a;
+  --light: #e8f4fd;
+}
+.bg-navy {
+  background: var(--navy);
+  color: #fff;
+}
+.bg-light-blue {
+  background: var(--light);
+}
+.btn-primary {
+  --bs-btn-bg: var(--navy);
+  --bs-btn-border-color: var(--navy);
+}
+.product-img {
+  height: 180px;
+  object-fit: contain;
+}
+
+.hero-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: var(--navy);
+  color: #fff;
+  animation: heroOut 0.5s 2s forwards;
+}
+.hero-drop {
+  width: 80px;
+  height: 80px;
+  margin-bottom: 32px;
+  overflow: hidden;
+  position: relative;
+  border: 3px solid #fff;
+  border-radius: 0 50% 50% 50%;
+  transform: rotate(45deg);
+}
+.hero-drop span {
+  position: absolute;
+  inset: -30px;
+  background: #4db8ff;
+  animation: fill 1.8s ease-out both;
+}
+.hero-intro h1 {
+  letter-spacing: 8px;
+  animation: rise 0.8s 0.4s both;
+}
+.hero-intro p {
+  animation: rise 0.8s 0.8s both;
+}
+@keyframes fill {
+  from {
+    transform: rotate(-45deg) translateY(100%);
+  }
+  to {
+    transform: rotate(-45deg) translateY(15%);
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes heroOut {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-intro {
+    display: none;
+  }
+}
+@media screen and (max-width: 768px) {
+  table.table {
+    display: block;
+    overflow-x: auto;
+  }
+}
+@media print {
+  aside,
+  .no-print,
+  .alert,
+  .hero-intro {
+    display: none !important;
+  }
+}
+@media print {
+  aside, .no-print, .alert, .hero-intro {
+    display: none !important;
+  }
+}
+
+.watermark { position: relative; isolation: isolate; }
+
+.watermark::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("/ssrp.png") center / 50% no-repeat;
+  opacity: 0.08;
+  z-index: -1;
+  pointer-events: none;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.watermark .table { --bs-table-bg: transparent; }
+.watermark .card { background: transparent; }
+
+@media print {
+  aside, .no-print, .alert, .hero-intro {
+    display: none !important;
+  }
+}
