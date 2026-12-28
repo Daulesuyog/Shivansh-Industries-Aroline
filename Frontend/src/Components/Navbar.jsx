@@ -8,7 +8,7 @@ export default function Navbar() {
     <nav className="navbar" data-bs-theme="dark" style={{ backgroundColor: "#0b2a4a" }}>
       <div className="container">
         <Link className="navbar-brand fw-bold d-flex align-items-center gap-2" to="/">
-  <img src="/images/logo.png" alt="" height="40" className="bg-white rounded p-1" />
+  <img src="/ssrp.png" alt="" height="40" className="bg-white rounded p-1" />
   AROLINE
 </Link>
         <div className="d-flex flex-wrap gap-3 align-items-center">
